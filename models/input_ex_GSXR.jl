@@ -138,11 +138,35 @@ function input_ex_GSXR(;u)
     # Rear spring
     item = spring("Rear spring")
     item.body[1] = "Frame"
-    item.body[2] = "Bell crank"
+    item.body[2] = "Floater"
     item.location[1] = p13
     item.location[2] = p21
     item.stiffness = kr
     item.damping = cr
+    add_item!(item, the_system)
+
+    # Dummy body to ensure both ends of the spring are in aligned reference frames
+    item = rigid_point("Floater pin")
+    item.location = p21
+    item.body[1] = "Bell crank"
+    item.body[2] = "Floater"
+    item.forces = 3
+    item.moments = 2
+    item.axis = [0, 1, 0]
+    add_item!(item, the_system)
+
+    item = rigid_point("Floater spin")
+    item.location = p21
+    item.body[1] = "Frame"
+    item.body[2] = "Floater"
+    item.forces = 0
+    item.moments = 1
+    item.axis = [0, 1, 0]
+    add_item!(item, the_system)
+
+    item = body("Floater")
+    item.location = p21
+    item.velocity = velocity
     add_item!(item, the_system)
 
     # Rear axle
@@ -229,11 +253,13 @@ function input_ex_GSXR(;u)
     # Front contact patch (body)
     item = body("Front contact patch")
     item.location = [p6[1], 0, 0]
+    item.velocity = velocity
     add_item!(item, the_system)
 
     # Rear contact patch (body)
     item = body("Rear contact patch")
     item.location = [0, 0, 0]
+    item.velocity = velocity
     add_item!(item, the_system)
 
     # Front contact patch constraint
@@ -257,20 +283,22 @@ function input_ex_GSXR(;u)
     add_item!(item, the_system)
 
     # Front tire, sidewall
-    item = rigid_point("Front tire, sidewall")
+    item = flex_point("Front tire, sidewall")
     item.body[1] = "Front wheel, bike"
     item.body[2] = "Front contact patch"
     item.location = [p6[1], 0, 0]
+    item.stiffness = [0.5 * ktf, 0]
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
     add_item!(item, the_system)
 
     # Rear tire, sidewall
-    item = rigid_point("Rear tire, sidewall")
+    item = flex_point("Rear tire, sidewall")
     item.body[1] = "Rear wheel, bike"
     item.body[2] = "Rear contact patch"
     item.location = [0, 0, 0]
+    item.stiffness = [0.5 * ktr, 0]
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
@@ -310,7 +338,7 @@ function input_ex_GSXR(;u)
     item.rolling_axis = [0, 1, 0]
     add_item!(item, the_system)
 
-    # Rear tire, vertical (rigid point)
+    # Rear tire, vertical
     item = flex_point("Rear tire, vertical")
     item.location = [0, 0, 0]
     item.body[1] = "Rear wheel, bike"

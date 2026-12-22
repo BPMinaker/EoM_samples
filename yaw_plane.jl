@@ -80,7 +80,10 @@ function main()
 
     # generate plots of the time history
     println("Plotting results...")
-    plots = [ltiplot(yoft; sidx = i) for i in [["r"], ["β"], ["α_f", "α_r", "α_u"], ["a_y"]]]
+    plots = [ltiplot(yoft; sidx = i) for i in [["r"], ["β"], ["α_f", "α_r", "α_u"]]]
+
+    append!(plots, [ltiplot(yoft; sidx = i) for i in [["v_dot", "ru", "a_y"]]])
+
 
     # plot path, noting that it is not even close to uniform scaling, x ~ 200 m, y ~ 3 m
     # becasue this plot is not a function of time, we need to use the plot function

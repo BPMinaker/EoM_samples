@@ -47,6 +47,7 @@ function input_ex_truck_trailer(; u = 10, a = 1.289, b = 2.885 - 1.289, cf = 800
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     item = flex_point("rear tire")
@@ -57,6 +58,7 @@ function input_ex_truck_trailer(; u = 10, a = 1.289, b = 2.885 - 1.289, cf = 800
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
 
@@ -68,6 +70,7 @@ function input_ex_truck_trailer(; u = 10, a = 1.289, b = 2.885 - 1.289, cf = 800
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
 

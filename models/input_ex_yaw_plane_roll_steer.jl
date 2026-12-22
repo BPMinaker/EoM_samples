@@ -99,6 +99,7 @@ function input_ex_yaw_plane_roll_steer(; u = 10.0, a = 1.189, b = 2.885 - 1.189,
     item.moments = 0
     item.axis = [0, 1, 0]
     item.damping = [cf / u, 0]
+    item.frame = 0 # local frame
     add_item!(item, the_system)
 
     # rear tire
@@ -110,6 +111,7 @@ function input_ex_yaw_plane_roll_steer(; u = 10.0, a = 1.189, b = 2.885 - 1.189,
     item.moments = 0
     item.axis = [0, 1, 0]
     item.damping = [cr / u, 0]
+    item.frame = 0 # local frame
     add_item!(item, the_system)
 
     # add an actuator to apply the steering force

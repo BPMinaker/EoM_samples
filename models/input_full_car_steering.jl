@@ -110,6 +110,7 @@ function input_full_car_steering(;
 
     item = body("LF Lower A-arm")
     item.location = (front.lbj + front.laapr + front.laapf) / 3 + [a, tf / 2, 0]
+    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
 
     item = rigid_point("LF Lower ball joint")
@@ -139,6 +140,7 @@ function input_full_car_steering(;
 
     item = body("LF Anti-roll arm")
     item.location = [a - 0.25, 0.5, front.sle[3] - 0.05]
+    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
 
     item = rigid_point("LF Anti-roll arm pivot")
@@ -329,6 +331,7 @@ function input_full_car_steering(;
 
     item = body("LR Lower A-arm")
     item.location = (rear.lbj + rear.laapr + rear.laapf) / 3 + [-b, tr / 2, 0]
+    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
 
     item = rigid_point("LR Lower ball joint")
@@ -358,6 +361,7 @@ function input_full_car_steering(;
 
     item = body("LR Anti-roll arm")
     item.location = [-b + 0.25, 0.5, rear.sle[3] - 0.05]
+    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
 
     item = rigid_point("LR Anti-roll arm pivot")
@@ -515,9 +519,6 @@ function input_full_car_steering(;
     item.desc = "Body slip angle"
     add_item!(item, the_system)
 
-
-
-
     item = sensor("Chassis p")
     item.body[1] = "Chassis"
     item.body[2] = "ground"
@@ -617,6 +618,7 @@ function input_full_car_steering(;
     item = body("Rack")
     item.mass = 20
     item.location = [a + front.itre[1], 0, front.itre[3]]
+    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
 
     item = rigid_point("Rack housing")
@@ -631,6 +633,7 @@ function input_full_car_steering(;
     item = body("Pinion")
     item.moments_of_inertia = [0.2, 0, 0]
     item.location = [a + front.itre[1]-0.1, 0, front.itre[3]+0.02]
+    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
 
     item = rigid_point("Pinion housing")

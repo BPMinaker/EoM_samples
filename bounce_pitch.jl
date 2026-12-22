@@ -23,7 +23,7 @@ function main()
 #    kr = a * kf / b
 #    Iy = m*a*b
 
-    system = input_ex_bounce_pitch(;m, a, b, kf, kr, cf, cr, Iy) # note that we don't pass u here, it is only used later for delay
+    system = input_ex_bounce_pitch(;u, m, a, b, kf, kr, cf, cr, Iy) # note that we don't pass u here, it is only used later for delay
     output = run_eom!(system)
     impulse = :skip
     result = analyze(output; impulse)
@@ -33,21 +33,20 @@ function main()
     nout = length(result.sys_data.snames)
     bode = zeros(nout,nin)
 
-    bode[result.sys_data.sidx["z_G"], result.sys_data.aidx["u_f"]] = 1 
-    bode[result.sys_data.sidx["z_G"], result.sys_data.aidx["u_r"]] = 1
-
-    bode[result.sys_data.sidx["θ(a+b)"], result.sys_data.aidx["u_f"]] = 1 
-    bode[result.sys_data.sidx["θ(a+b)"], result.sys_data.aidx["u_r"]] = 1
-
-    bode[result.sys_data.sidx["z_P"], result.sys_data.aidx["u_f"]] = 1 
-    bode[result.sys_data.sidx["z_P"], result.sys_data.aidx["u_r"]] = 1
-
-    bode[result.sys_data.sidx["z_f-u_f"], result.sys_data.aidx["u_f"]] = 1 
-    bode[result.sys_data.sidx["z_r-u_r"], result.sys_data.aidx["u_r"]] = 1
-
-    bode[result.sys_data.sidx["z_f"], result.sys_data.aidx["u_f"]] = 1 
-    bode[result.sys_data.sidx["z_r"], result.sys_data.aidx["u_r"]] = 1
-
+    for (output, input) in (
+        ("z_G", "u_f"),
+        ("z_G", "u_r"),
+        ("θ(a+b)", "u_f"),
+        ("θ(a+b)", "u_r"),
+        ("z_P", "u_f"),
+        ("z_P", "u_r"),
+        ("z_f-u_f", "u_f"),
+        ("z_r-u_r", "u_r"),
+        ("z_f", "u_f"),
+        ("z_r", "u_r"),
+        )
+        bode[result.sys_data.sidx[output], result.sys_data.aidx[input]] = 1
+    end
     summarize(result; bode, format)
 
     animate_modes(system, result)
@@ -66,6 +65,8 @@ function main()
     println("Plotting results...")
     plots = [ltiplot(yoft; sidx = i) for i in [["z_G"], ["θ(a+b)"], ["z_P"], ["z_f-u_f", "z_r-u_r"]]]
 
+    append!(plots, [ltiplot(yoft; sidx = i) for i in [["w_dot", "qu", "a_z"]]])
+
     summarize(result; plots, format, tex=true)
 
     result.sys_data.name *= " with input delay"
@@ -79,9 +80,15 @@ function main()
     nout = length(result.sys_data.snames)
     bode = zeros(nout,nin)
 
-    bode[result.sys_data.sidx["z_f"], result.sys_data.aidx["u_f"]] = 1 
-    bode[result.sys_data.sidx["z_r"], result.sys_data.aidx["u_f"]] = 1
-
+      for (output, input) in (
+        ("z_G", "u_f"),
+        ("θ(a+b)", "u_f"),
+        ("z_P", "u_f"),
+        ("z_f", "u_f"),
+        ("z_r", "u_f"),
+        )
+        bode[result.sys_data.sidx[output], result.sys_data.aidx[input]] = 1
+    end
     summarize(result; bode, ss=:skip, impulse=:skip, format)
 
 end

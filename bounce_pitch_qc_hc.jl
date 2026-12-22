@@ -98,7 +98,7 @@ include(joinpath("models", "input_ex_half_car.jl"))
 
     display(plot(w, [mag[:,1] mag_f mag_h[:,1]] ; xscale = :log10, xticks, ylims=(-40,Inf), xlabel="Freq [Hz]", ylabel="Gain [dB]",labels=["BP z_f/z_g" "QC z_f/z_g" "HC z_f/z_g"], widen=true))
 
-    display(plot(w, [mag[:,2] mag_r mag_h[:,2]] ; xscale = :log10, xticks, ylims=(-40,Inf), xlabel="Freq [Hz]", ylabel="Gain [dB]",labels=["BP z_r/z_g" "QC z_r/z_g"  "QC z_r/z_g"], widen=true))
+    display(plot(w, [mag[:,2] mag_r mag_h[:,2]] ; xscale = :log10, xticks, ylims=(-40,Inf), xlabel="Freq [Hz]", ylabel="Gain [dB]",labels=["BP z_r/z_g" "QC z_r/z_g"  "HC z_r/z_g"], widen=true))
 
 end
 

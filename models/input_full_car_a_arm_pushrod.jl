@@ -13,7 +13,7 @@ function input_full_car_a_arm_pushrod(; u = 10.0, a = 1.2, b = 1.3, cf = 40000, 
 
     susp!(the_system; str = "LF ", front = true, a, tw, r, u, cs, ks, flex, kba, kbr, cba, cbr)
     tire!(the_system; str = "LF ", front = true, a, tw, cf, kt, ct, u)
-    drive!(the_system; str = "LF ", front = true, a, tw, r)
+    drive!(the_system; str = "LF ", front = true, a, tw, r, u)
 
     susp!(the_system; a = -b, str = "LR ", front = false, tw, r, u, cs, ks, flex, kba, kbr, cba, cbr)
     tire!(the_system; a = -b, cf = cr, str = "LR ", front = false, tw, kt, ct, u)

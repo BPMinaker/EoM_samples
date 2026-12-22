@@ -43,6 +43,7 @@ function input_ex_bendy_bus(; u = 10, af = 2.22, bf = 3.68, c1 = 166000, c2 = 12
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     item = flex_point("rear tire")
@@ -53,6 +54,7 @@ function input_ex_bendy_bus(; u = 10, af = 2.22, bf = 3.68, c1 = 166000, c2 = 12
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     item = flex_point("trailer tire")
@@ -63,6 +65,7 @@ function input_ex_bendy_bus(; u = 10, af = 2.22, bf = 3.68, c1 = 166000, c2 = 12
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     ## Constrain truck to planar motion

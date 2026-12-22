@@ -248,6 +248,7 @@ function input_full_car_rc(;
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     item = flex_point("LR tire, Y")
@@ -258,6 +259,7 @@ function input_full_car_rc(;
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # tire lateral force
@@ -353,7 +355,7 @@ function input_full_car_rc(;
     item = sensor("r")
     item.body[1] = "chassis"
     item.body[2] = "ground"
-    item.location[1] = [0, 0, 0.25]
+    item.location[1] = [0, 0, hG]
     item.location[2] = [0, 0, 0]
     item.twist = 1
     item.order = 2
@@ -367,7 +369,7 @@ function input_full_car_rc(;
     item = sensor("z_G")
     item.body[1] = "chassis"
     item.body[2] = "ground"
-    item.location[1] = [0, 0, 0.25]
+    item.location[1] = [0, 0, hG]
     item.location[2] = [0, 0, 0]
     item.gain = 1000
     item.units = "mm"
@@ -378,8 +380,8 @@ function input_full_car_rc(;
     item = sensor("ϕ")
     item.body[1] = "chassis"
     item.body[2] = "ground"
-    item.location[1] = [0, 0, 0.25]
-    item.location[2] = [-0.1, 0, 0.25]
+    item.location[1] = [0, 0, hG]
+    item.location[2] = [-0.1, 0, hG]
     item.gain = 180 / π
     item.twist = 1
     item.units = "°"
@@ -390,8 +392,8 @@ function input_full_car_rc(;
     item = sensor("θ")
     item.body[1] = "chassis"
     item.body[2] = "ground"
-    item.location[1] = [0, 0, 0.25]
-    item.location[2] = [0, -0.1, 0.25]
+    item.location[1] = [0, 0, hG]
+    item.location[2] = [0, -0.1, hG]
     item.gain = 180 / π
     item.twist = 1
     item.units = "°"
@@ -402,8 +404,8 @@ function input_full_car_rc(;
     item = sensor("β")
     item.body[1] = "chassis"
     item.body[2] = "ground"
-    item.location[1] = [0, 0, 0.25]
-    item.location[2] = [0, -0.1, 0.25]
+    item.location[1] = [0, 0, hG]
+    item.location[2] = [0, -0.1, hG]
     item.order = 2 # velocity
     item.frame = 0 # local frame
     item.gain = 180 / π / u # radian to degree
@@ -416,7 +418,7 @@ function input_full_car_rc(;
     item.body[1] = "chassis"
     item.body[2] = "ground"
     item.location[1] = [0, 0, hG]
-    item.location[2] = [0, 0, -0.1]
+    item.location[2] = [0, 0, hG-0.1]
     item.twist = 1 # angular
     item.order = 2 # velocity
     item.gain = -180 * (a + b) / π / u # radian to degree
@@ -429,7 +431,7 @@ function input_full_car_rc(;
     item.body[1] = "chassis"
     item.body[2] = "ground"
     item.location[1] = [0, 0, hG]
-    item.location[2] = [0, 0, -0.1]
+    item.location[2] = [0, 0, hG-0.1]
     item.gain = u
     item.order = 2 # velocity
     item.twist = 1

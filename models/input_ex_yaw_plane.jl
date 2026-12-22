@@ -34,6 +34,7 @@ function input_ex_yaw_plane(; u = 10.0, a = 1.189, b = 2.885 - 1.189, cf = 80000
     item.moments = 0
     item.axis = [0, 1, 0]
     item.damping = [cf / u, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # rear tire
@@ -45,6 +46,7 @@ function input_ex_yaw_plane(; u = 10.0, a = 1.189, b = 2.885 - 1.189, cf = 80000
     item.moments = 0
     item.axis = [0, 1, 0]
     item.damping = [cr / u, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # constrain to planar motion
@@ -104,6 +106,18 @@ function input_ex_yaw_plane(; u = 10.0, a = 1.189, b = 2.885 - 1.189, cf = 80000
     item.desc = "Yaw rate"
     add_item!(item, the_system)
 
+    item = sensor("ru")
+    item.body[1] = "chassis"
+    item.body[2] = "ground"
+    item.location[1] = [0, 0, 0]
+    item.location[2] = [0, 0, 0.1]
+    item.twist = 1 # angular
+    item.order = 2 # velocity
+    item.gain = u / 9.81
+    item.units = "ge"
+    item.desc = "Lateral acceleration"
+    add_item!(item, the_system)
+
     # measure the body slip angle
     item = sensor("β")
     item.body[1] = "chassis"
@@ -139,6 +153,18 @@ function input_ex_yaw_plane(; u = 10.0, a = 1.189, b = 2.885 - 1.189, cf = 80000
     item.location[1] = [0, 0, 0]
     item.location[2] = [0, 0.1, 0]
     item.order = 3 # acceleration
+    item.gain = 1 / 9.81 # g
+    item.units = "ge"
+    item.desc = "Lateral acceleration"
+    add_item!(item, the_system)
+
+    item = sensor("v_dot")
+    item.body[1] = "chassis"
+    item.body[2] = "ground"
+    item.location[1] = [0, 0, 0]
+    item.location[2] = [0, 0.1, 0]
+    item.order = 3 # acceleration
+    item.frame = 0
     item.gain = 1 / 9.81 # g
     item.units = "ge"
     item.desc = "Lateral acceleration"

@@ -20,6 +20,7 @@ function tire!(the_system; a = 1.2, tw = 1.5, kt = 150000, ct = 100, cf = 30000,
 
     item = body(str * "Contact patch")
     item.location = [a, tw / 2, 0]
+    item.velocity = velocity
     add_item!(item, the_system)
 
     item = rigid_point(str * "Contact patch constraint")
@@ -49,6 +50,7 @@ function tire!(the_system; a = 1.2, tw = 1.5, kt = 150000, ct = 100, cf = 30000,
     item.forces = 2
     item.moments = 0
     item.axis = [0, 0, 1]
+    item.frame = 0
     add_item!(item, the_system)
 
 end ## Leave

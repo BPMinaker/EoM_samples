@@ -70,7 +70,7 @@ function main()
     t1 = 0
     t2 = 15
     yoft = ltisim(result, u_vec, (t1, t2))
-
+    draw_road!(system, zero, zero, u*(t2-t1))
     animate_history(system, yoft)
 
     # go back and recompute what the steer angle was, which is the output of the driver model (it wasn't recorded during the simulation because it is not an input or output of the system, the input is the tire force)

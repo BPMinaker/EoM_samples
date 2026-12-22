@@ -1,5 +1,4 @@
 function input_ex_full_car(;
-     u = 0,
     a = 1.189,
     b = 2.885 - 1.189,
     tf = 1.595,
@@ -24,21 +23,18 @@ function input_ex_full_car(;
     item.moments_of_inertia = [Ix, Iy, 0]  ## Only the Iy term matters here
     item.products_of_inertia = [0, 0, 0]
     item.location = [0, 0, 0.25]  ## Put cg at origin, but offset vertically to make animation more clear
-    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
     add_item!(weight(item), the_system)
 
     item = body("LF unsprung")
     item.mass = muf
     item.location = [a, tf / 2, 0.1]
-    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
     add_item!(weight(item), the_system)
 
     item = body("LR unsprung")
     item.mass = mur
     item.location = [-b, tr / 2, 0.1]
-    item.velocity = [u, 0, 0]
     add_item!(item, the_system)
     add_item!(weight(item), the_system)
 

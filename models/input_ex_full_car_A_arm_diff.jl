@@ -89,7 +89,7 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     add_item!(item, the_system)
 
     item = body("Front diff gear")
-    item.location = [a + 0.1, 0, r]
+    item.location = [a, 0, r]
     item.velocity = [u, 0, 0]
     add_item!(item, the_system)
 
@@ -136,7 +136,7 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     add_item!(item, the_system)
 
     item = body("Rear diff gear")
-    item.location = [-b + 0.1, 0, r]
+    item.location = [-b, 0, r]
     item.velocity = [u, 0, 0]
     add_item!(item, the_system)
 
@@ -222,6 +222,7 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
         item.forces = 1
         item.moments = 0
         item.axis = [0, 1, 0]
+        item.frame = 0
         add_item!(item, the_system)
 
         item = sensor("LF Tire α")
@@ -234,7 +235,7 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
         item.gain = 1 / u
         item.units = "rad"
         item.actuator = "δ_f"
-        item.actuator_gain = -1
+        item.actuator_gain = -π / 180 # input is in degrees, convert to radians
         add_item!(item, the_system)
     end
 
@@ -491,6 +492,7 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
         item.forces = 1
         item.moments = 0
         item.axis = [0, 1, 0]
+        item.frame = 0
         add_item!(item, the_system)
 
         item = sensor("LR Tire α")
@@ -722,6 +724,7 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[1] = [0, 0, hG]
     item.location[2] = [-0.1, 0, hG]
     item.order = 2
+    item.frame = 0
     item.units = "m/s"
     item.desc = "Longitudinal speed"
     add_item!(item, the_system)
@@ -732,6 +735,7 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[1] = [0, 0, hG]
     item.location[2] = [0, -0.1, hG]
     item.order = 2
+    item.frame = 0
     item.units = "m/s"
     item.desc = "Lateral speed"
     add_item!(item, the_system)
@@ -742,6 +746,7 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[1] = [0, 0, hG]
     item.location[2] = [0, 0, hG - 0.1]
     item.order = 2
+    item.frame = 0
     item.units = "m/s"
     item.desc = "Vertical speed"
     add_item!(item, the_system)
@@ -753,7 +758,8 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[2] = [-0.1, 0, hG]
     item.twist = 1
     item.order = 2
-    item.units = "rad/s"
+    item.gain = 180 / π # radian to degree
+    item.units = "°/s"
     item.desc = "Roll rate"
     add_item!(item, the_system)
 
@@ -764,7 +770,8 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[2] = [0, -0.1, hG]
     item.twist = 1
     item.order = 2
-    item.units = "rad/s"
+    item.gain =  180 / π # radian to degree
+    item.units = "°/s"
     item.desc = "Pitch rate"
     add_item!(item, the_system)
 
@@ -775,7 +782,8 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[2] = [0, 0, hG - 0.1]
     item.twist = 1
     item.order = 2
-    item.units = "rad/s"
+    item.gain = 180 / π # radian to degree
+    item.units = "°/s"
     item.desc = "Yaw rate"
     add_item!(item, the_system)
 
@@ -812,7 +820,8 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[1] = [0, 0, hG]
     item.location[2] = [-0.1, 0, hG]
     item.twist = 1
-    item.units = "rad"
+    item.gain = 180 / π # radian to degree
+    item.units = "°"
     item.desc = "Roll angle"
     add_item!(item, the_system)
 
@@ -822,7 +831,8 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[1] = [0, 0, hG]
     item.location[2] = [0, -0.1, hG]
     item.twist = 1
-    item.units = "rad"
+    item.gain = 180 / π # radian to degree
+    item.units = "°"
     item.desc = "Pitch angle"
     add_item!(item, the_system)
 
@@ -832,11 +842,12 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[1] = [0, 0, hG]
     item.location[2] = [0, 0, hG - 0.1]
     item.twist = 1
-    item.units = "rad"
+    item.gain = 180 / π # radian to degree
+    item.units = "°"
     item.desc = "Yaw angle"
     add_item!(item, the_system)
 
-    item = sensor("wdot_P")
+    item = sensor("a_z_P")
     item.body[1] = "Chassis"
     item.body[2] = "ground"
     item.location[1] = [a / 2, 0, hG]
@@ -844,18 +855,6 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.order = 3
     item.units = "m/s^2"
     item.desc = "Passenger vertical acceleration"
-    add_item!(item, the_system)
-
-    item = sensor("qu")
-    item.body[1] = "Chassis"
-    item.body[2] = "ground"
-    item.location[1] = [0, 0, hG]
-    item.location[2] = [0, -0.1, hG]
-    item.twist = 1
-    item.order = 2
-    item.gain = u
-    item.units = "m/s^2"
-    item.desc = "Vertical acceleration"
     add_item!(item, the_system)
 
     # measure the body slip angle
@@ -879,10 +878,11 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.location[2] = [0, 0, 0.1]
     item.twist = 1 # angular
     item.order = 2 # velocity
-    item.gain = -(a + b) / u # radian to degree
+    item.frame = 0 # local frame
+    item.gain = -(a + b) * 180 / π / u   # radian to degree
     item.actuator = "δ_f"
-    item.actuator_gain = 1 # input is already in degrees
-    item.units = "rad"
+    item.actuator_gain = 1 # input is in degrees
+    item.units = "°"
     item.desc = "Understeer angle"
     add_item!(item, the_system)
 
@@ -895,15 +895,15 @@ function input_full_car_a_arm_diff(; params::list, front::susp, rear::susp)
     item.desc = "Aerodynamic drag force"
     add_item!(item, the_system)
 
+    # dummy actuator for steering input to be used in the slip and understeer angle sensors
     item = actuator("δ_f")
     item.body[1] = "Chassis"
     item.body[2] = "Chassis"
     item.location[1] = [0, 0, hG]
     item.location[2] = [0.1, 0, hG]
-    item.units = "rad"
+    item.units = "°"
     item.desc = "Steering input"
     add_item!(item, the_system)
-
 
     the_system
 

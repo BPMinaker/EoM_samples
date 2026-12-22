@@ -1,6 +1,8 @@
-function drive!(the_system; a=1.2, tw=1.5, r=0.3, str = "L ", front = true)
+function drive!(the_system; a=1.2, tw=1.5, r=0.3, u = 10.0, str = "L ", front = true)
 
     # Copyright (C) 2024, Bruce Minaker
+
+    velocity = [u, 0, 0]
 
     if front == true
         st = "Front "
@@ -10,10 +12,12 @@ function drive!(the_system; a=1.2, tw=1.5, r=0.3, str = "L ", front = true)
 
     item = body(st * "differential")
     item.location = [a, 0, r]
+    item.velocity = velocity
     add_item!(item, the_system)
 
     item = body(st * "diff gear")
-    item.location = [a-0.1, 0, r]
+    item.location = [a, 0, r]
+    item.velocity = velocity
     add_item!(item, the_system)
 
     item = rigid_point(st * "diff bearing")
@@ -56,10 +60,12 @@ function drive!(the_system; a=1.2, tw=1.5, r=0.3, str = "L ", front = true)
 
     item = body(str * "Axle")
     item.location = [a, tw/4, r]
+    item.velocity = velocity
     add_item!(item, the_system)
 
     item = body(str * "Stub axle")
     item.location = [a, 0.1, r]
+    item.velocity = velocity
     add_item!(item, the_system)
 
     item = rigid_point(str * "CV joint")

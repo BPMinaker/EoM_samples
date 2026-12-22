@@ -38,12 +38,12 @@ rear = susp(; r, ubj, lbj, uaapf, uaapr, laapf, laapr, itre, otre, sle, sue)
 # suspension
 kf = 15000 # suspension stiffness, front
 kr = 15000
-cf = 1000 # suspension damping, front
-cr = 700
+cf = 3000 # suspension damping, front
+cr = 4000
 krf = 1000 # anti-roll bar stiffness, front
 krr = 500
 # weight distribution
-fwf = 0.60 # front weight fraction (i.e., b/(a+b)), you can modify this from 0.05 to 0.95
+fwf = 0.50 # front weight fraction (i.e., b/(a+b)), you can modify this from 0.05 to 0.95
 
 gear = [6, 5, 4, 3, 2, 1] # ratios, starting from 1st
 fd = 4.1 # final drive ratio

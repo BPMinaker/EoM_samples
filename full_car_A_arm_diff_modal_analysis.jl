@@ -8,11 +8,6 @@ format = :screen
 include(joinpath("models", "input_ex_full_car_A_arm_diff.jl"))
 
 r = 0.315
-u = 22.4 # forward speed in m/s (50 mph)
-t1 = 0
-t2 = 10
-
-dtr = π / 180
 
 function main()
 
@@ -30,8 +25,12 @@ function main()
     mur = 50
     kt = 180000 # tire vertical stiffness
     Iw = 1.75
-    cfy = 1437 / dtr # front axle cornering stiffness in N/rad
-    cry = 1507 / dtr # rear axle cornering stiffness in N/rad
+    cfy = 1437 * 180 / π # front axle cornering stiffness in N/rad
+    cry = 1507 * 180 / π # rear axle cornering stiffness in N/rad
+
+    u = 22.4 # forward speed in m/s (50 mph)
+
+
     params = list(; u, m, a, b, tf, tr, hG, Ix, Iy, Iz, kf, kr, cf, cr, krf, krr, muf, mur, cfy, cry, kt, Iw)
 
     # build system description with no cornering stiffnesses because will use a nonlinear tire model

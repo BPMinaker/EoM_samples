@@ -1,4 +1,4 @@
-function input_ex_bounce_pitch(; a = 1.189, b = 2.885 - 1.189, kf = 35000, kr = 38000, cf = 1000, cr = 1200, m = 16975 / 9.81, Iy = 3267)
+function input_ex_bounce_pitch(; u=0, a = 1.189, b = 2.885 - 1.189, kf = 35000, kr = 38000, cf = 1000, cr = 1200, m = 16975 / 9.81, Iy = 3267)
 
     # A bounce pitch model
     the_system = mbd_system("Bounce Pitch Model")
@@ -9,6 +9,7 @@ function input_ex_bounce_pitch(; a = 1.189, b = 2.885 - 1.189, kf = 35000, kr = 
     item.moments_of_inertia = [0, Iy, 0]  ## Only the Iy term matters here
     item.products_of_inertia = [0, 0, 0]
     item.location = [0, 0, 0.25]  ## Put cg at origin, but offset vertically to make animation more clear
+    item.velocity = [u,0,0]
     add_item!(item, the_system)
 
     # Add a spring, to connect our chassis to ground, representing the front suspension
@@ -84,6 +85,39 @@ function input_ex_bounce_pitch(; a = 1.189, b = 2.885 - 1.189, kf = 35000, kr = 
     item.gain = a + b
     item.units = "m"
     item.desc = "Pitch angle times wb"
+    add_item!(item, the_system)
+
+    item = sensor("qu")
+    item.body[1] = "chassis"
+    item.body[2] = "ground"
+    item.location[1] = [0, 0, 0.25]
+    item.location[2] = [0, -0.1, 0.25]
+    item.twist = 1
+    item.order = 2
+    item.gain = u
+    item.units = "m/s^2"
+    item.desc = "Vertical acceleration"
+    add_item!(item, the_system)
+
+    item = sensor("a_z")
+    item.body[1] = "chassis"
+    item.body[2] = "ground"
+    item.location[1] = [0, 0, 0.25]
+    item.location[2] = [0, 0, 0]
+    item.order = 3
+    item.units = "m/s^2"
+    item.desc = "Vertical acceleration"
+    add_item!(item, the_system)
+
+    item = sensor("w_dot")
+    item.body[1] = "chassis"
+    item.body[2] = "ground"
+    item.location[1] = [0, 0, 0.25]
+    item.location[2] = [0, 0, 0]
+    item.order = 3
+    item.frame = 0
+    item.units = "m/s^2"
+    item.desc = "Vertical acceleration"
     add_item!(item, the_system)
 
     item = sensor("z_P")

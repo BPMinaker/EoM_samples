@@ -4,7 +4,7 @@ plotlyjs()
 
 include(joinpath("models", "input_quarter_car_planar_a_arm.jl"))
 include(joinpath("models", "tire.jl"))
-include("kinematics.jl")
+include("zz-kinematics.jl")
 
 function main()
 

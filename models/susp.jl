@@ -84,6 +84,7 @@ function susp!(the_system; a = 1.2, tw = 1.5, cs = 2000, ks = 60000, r = 0.3, u 
 
     item = body(str * "Damper mount")  ## massless body
     item.location = sue - [0.05, 0, 0] * sgn
+    item.velocity = velocity
     add_item!(item, the_system)
 
     # Springs

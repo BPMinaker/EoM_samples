@@ -5,14 +5,12 @@ plotlyjs()
 format = :screen
 #format = :html
 
-include(joinpath("models", "input_ex_full_car_A_arm.jl"))
+include(joinpath("models", "input_ex_full_car_A_arm_diff.jl"))
 
 r = 0.315
-u = 1.0 # no effect, except can't be zero or linear tire gives division by zero
 
 function main()
 
-    # set the geometry and inertial parameters
     m = 1565
     a = 2.63 * (1 - fwf)
     b = 2.63 * fwf
@@ -26,15 +24,18 @@ function main()
     mur = 50
     kt = 180000 # tire vertical stiffness
     Iw = 1.75
-    cfy = 1437 * 180/π  # front axle cornering stiffness in N/rad
-    cry = 1507 * 180/π # rear axle cornering stiffness in N/rad
+    cfy = 1437 * 180 / π # front axle cornering stiffness in N/rad
+    cry = 1507 * 180 / π # rear axle cornering stiffness in N/rad
+
+    u = 22.4 # forward speed in m/s (50 mph)
+
     params = list(; u, m, a, b, tf, tr, hG, Ix, Iy, Iz, kf, kr, cf, cr, krf, krr, muf, mur, cfy, cry, kt, Iw)
 
     # build system description with no cornering stiffnesses because will use a nonlinear tire model
-    system = input_full_car_a_arm(; params, front, rear) # make sure to include all parameters you want to change here
+    system = input_full_car_a_arm_diff(; params, front, rear) # make sure to include all parameters you want to change here
 
     item = rigid_point("stationary")
-    item.body[1] = "chassis"
+    item.body[1] = "Chassis"
     item.body[2] = "ground"
     item.location = [0, 0, hG]
     item.forces = 1
@@ -53,6 +54,12 @@ function main()
 
     animate_modes(system, result)
 
+        display(result.centre[3])
+        display(result.centre[4])
+        display(result.centre[6])
+
+ display(real(result.centre[6]) / real(result.centre[4]) * a)
+
     hf = hG + real(result.centre[3]) + real(result.centre[6]) / real(result.centre[4]) * a
     hr = hG + real(result.centre[3]) + real(result.centre[6]) / real(result.centre[4]) * -b
 
@@ -63,7 +70,7 @@ end
 
 function rc_lock!(system, corner, x, y)
     item = rigid_point(corner * " wheel lock")
-    item.body[1] = corner * " wheel"
+    item.body[1] = corner * " Wheel+hub"
     item.body[2] = "ground"
     item.location = [x, y, 0]
     item.forces = 2
@@ -73,7 +80,14 @@ function rc_lock!(system, corner, x, y)
 end
 
 println("Starting...")
-# get all the supension and properties and weight distribution
-include(joinpath("specifications", "full_car_specs.jl"))
-main()
+
+flist = readdir("specifications_student"; join=true)
+
+for file in flist
+    println("Including file: ", file)
+    include(file)
+    println("Running $team_name's simulation...")
+    main()
+end
+
 println("Done.")

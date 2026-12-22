@@ -1,4 +1,4 @@
-using EoM #, EoM_X3D
+using EoM, EoM_X3D
 using Plots
 plotlyjs()
 
@@ -34,7 +34,7 @@ function main()
     output = run_eom!(system, true)
     result = analyze(output, true; bode=:skip, impulse=:skip, ss=:skip)
 
-#    animate_modes(system, result)
+    animate_modes(system, result)
 
     # define a steer function, use a slowly increasing steer angle, in units of degrees, i.e., 3 degrees after 30 seconds
     steer(t) = t / 10

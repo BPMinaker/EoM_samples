@@ -44,7 +44,7 @@ function main()
         u_char = yy(0.5)
         println("Characteristic speed $(my_round(u_char)) m/s.")
         K = dpr * (a + b) * 9.81 / u_char^2
-        println("Understeer gradient $(my_round(K)) degrees/g.")
+        println("Understeer gradient $(round(K, digits=3)) degrees/g.")
 
         # characteristic speed can also be calculated from the vehicle parameters, as follows:
         u_char_calc = sqrt((a-ptf + b+ptr)^2 * cf * cr / (m * (cr * (b+ptr) - cf * (a-ptf))))

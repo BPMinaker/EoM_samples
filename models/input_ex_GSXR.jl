@@ -138,36 +138,36 @@ function input_ex_GSXR(;u)
     # Rear spring
     item = spring("Rear spring")
     item.body[1] = "Frame"
-    item.body[2] = "Floater"
+    item.body[2] = "Bell crank"
     item.location[1] = p13
     item.location[2] = p21
     item.stiffness = kr
     item.damping = cr
     add_item!(item, the_system)
 
-    # Dummy body to ensure both ends of the spring are in aligned reference frames
-    item = rigid_point("Floater pin")
-    item.location = p21
-    item.body[1] = "Bell crank"
-    item.body[2] = "Floater"
-    item.forces = 3
-    item.moments = 2
-    item.axis = [0, 1, 0]
-    add_item!(item, the_system)
+    # # Dummy body to ensure both ends of the spring are in aligned reference frames
+    # item = rigid_point("Floater pin")
+    # item.location = p21
+    # item.body[1] = "Bell crank"
+    # item.body[2] = "Floater"
+    # item.forces = 3
+    # item.moments = 2
+    # item.axis = [0, 1, 0]
+    # add_item!(item, the_system)
 
-    item = rigid_point("Floater spin")
-    item.location = p21
-    item.body[1] = "Frame"
-    item.body[2] = "Floater"
-    item.forces = 0
-    item.moments = 1
-    item.axis = [0, 1, 0]
-    add_item!(item, the_system)
+    # item = rigid_point("Floater spin")
+    # item.location = p21
+    # item.body[1] = "Frame"
+    # item.body[2] = "Floater"
+    # item.forces = 0
+    # item.moments = 1
+    # item.axis = [0, 1, 0]
+    # add_item!(item, the_system)
 
-    item = body("Floater")
-    item.location = p21
-    item.velocity = velocity
-    add_item!(item, the_system)
+    # item = body("Floater")
+    # item.location = p21
+    # item.velocity = velocity
+    # add_item!(item, the_system)
 
     # Rear axle
     item = rigid_point("Rear axle")
@@ -237,6 +237,7 @@ function input_ex_GSXR(;u)
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # Rear tire, lateral (flex point)
@@ -248,6 +249,7 @@ function input_ex_GSXR(;u)
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # Front contact patch (body)

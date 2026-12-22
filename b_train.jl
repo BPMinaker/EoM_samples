@@ -74,7 +74,13 @@ function main()
     # Solve the equations of motion
     yoft = ltisim(res_sim, u_vec, (t1, t2))
 
-    plots = [ltiplot(yoft; sidx=i) for i in[["r1", "r2", "r3"], ["β", "γ1", "γ2"], ["ay1"]]]
+    ay = yoft[sys_sim.sidx["v_dot"], :] + yoft[sys_sim.sidx["ru"], :]
+
+    plots = [ltiplot(yoft; sidx=i) for i in[["r1", "r2", "r3"], ["β", "γ1", "γ2"]]]
+
+    yidx=[0]
+    p = ltiplot(yoft, ay; ylabel="Accel'n [g]", label=["Lateral Accel'n"], yidx)
+    push!(plots, p)
 
     # Show summary with plots
     summarize(res_sim; plots, format)

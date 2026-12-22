@@ -76,6 +76,7 @@ function input_ex_b_train(;
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # Tractor Rear Tire
@@ -87,6 +88,7 @@ function input_ex_b_train(;
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # Lead Trailer Tire
@@ -98,6 +100,7 @@ function input_ex_b_train(;
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # Pup Trailer Tire
@@ -109,6 +112,7 @@ function input_ex_b_train(;
     item.forces = 1
     item.moments = 0
     item.axis = [0, 1, 0]
+    item.frame = 0
     add_item!(item, the_system)
 
     # --------------------------------------------------------------------------
@@ -185,6 +189,17 @@ function input_ex_b_train(;
     item.desc = "Tractor Yaw Rate"
     add_item!(item, the_system)
 
+    item = sensor("ru")
+    item.body[1] = "tractor"
+    item.body[2] = "ground"
+    item.location[1] = [0, 0, 0]
+    item.location[2] = [0, 0, 0.1]
+    item.twist = 1 # angular
+    item.order = 2 # velocity
+    item.gain = u / 9.81
+    item.units = "ge"
+    item.desc = "Tractor Lat Accel"
+    add_item!(item, the_system)
 
     # Trailer Yaw Rate
     item = sensor("r2")
@@ -250,14 +265,14 @@ function input_ex_b_train(;
     add_item!(item, the_system)
 
     # Lateral Acceleration (Tractor)
-    item = sensor("ay1")
+    item = sensor("v_dot")
     item.body[1] = "tractor"
     item.body[2] = "ground"
     item.location[1] = [0, 0, 0]
     item.location[2] = [0, 0.1, 0]
     item.order = 3 # acceleration
     item.gain = 1 / 9.81
-    item.units = "g"
+    item.units = "ge"
     item.desc = "Tractor Lat Accel"
     add_item!(item, the_system)
 

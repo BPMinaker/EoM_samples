@@ -16,9 +16,5 @@ EoM = {rev = "master", url = "https://github.com/BPMinaker/EoM.jl"}
 EoM_X3D = {rev = "master", url = "https://github.com/BPMinaker/EoM_X3D.jl"}
 
 [compat]
-DataInterpolations = "10.1.4"
 EoM = "4.0.0"
 EoM_X3D = "0.2.0"
-ForwardDiff = "1.0.1"
-PlotlyJS = "0.18.17"
-Plots = "1.41.6"

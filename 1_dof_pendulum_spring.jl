@@ -1,6 +1,5 @@
 using EoM, EoM_X3D
-using Plots
-plotlyjs()
+using PlotlyLight
 
 include(joinpath("models", "input_ex_1_dof_pendulum_spring.jl"))
 

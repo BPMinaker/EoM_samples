@@ -1,6 +1,5 @@
 using EoM
-using Plots
-plotlyjs()
+using PlotlyLight
 
 include(joinpath("models", "input_ex_ziegler.jl"))
 

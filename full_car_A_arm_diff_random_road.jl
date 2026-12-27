@@ -1,8 +1,9 @@
 using EoM, EoM_X3D
+using PlotlyLight
+
 using DataInterpolations
 using Dates
-using Plots
-plotlyjs()
+using DelimitedFiles
 
 using DelimitedFiles
 

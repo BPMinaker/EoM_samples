@@ -1,6 +1,5 @@
 using EoM, DataInterpolations
-using Plots
-plotlyjs()
+using PlotlyLight
 
 format = :screen
 # format = :html

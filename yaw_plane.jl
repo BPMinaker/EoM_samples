@@ -1,6 +1,5 @@
 using EoM
-using Plots
-plotlyjs()
+using PlotlyLight
 
 format = :screen
 # format = :html
@@ -84,14 +83,12 @@ function main()
 
     append!(plots, [ltiplot(yoft; sidx = i) for i in [["v_dot", "ru", "a_y"]]])
 
-
     # plot path, noting that it is not even close to uniform scaling, x ~ 200 m, y ~ 3 m
-    # becasue this plot is not a function of time, we need to use the plot function
-    xlabel = "x [m]"
-    ylabel = "y [m]"
-    label = ""
+    # because this plot is not a function of time, we need to use the plot function
     yidx= system.sidx["y"]
-    p5 = plot(u * yoft.t, yoft[yidx, :]; xlabel, ylabel, label)
+    p5 = plot(x=u * yoft.t, y=yoft[yidx, :])
+    p5.layout.xaxis.title.text = "x [m]"
+    p5.layout.yaxis.title.text = "y [m]"
     push!(plots, p5)
 
     # write all the results; steady state plots of outputs (except y and ψ, which don't reach steady state), eignenvalues, bode plots, time history plots

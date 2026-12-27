@@ -3,9 +3,7 @@
 # load the EoM support library, that defines the `run_eom!()`,and `analyze()`, functions;
 using EoM
 # load the plotting library, which also activates th EoM extension function `summarize()`
-using Plots
-# choose the PlotlyJS backend for plotting, which creates interactive plots
-plotlyjs()
+using PlotlyLight
 
 # now, we load the function `input_ex_smd()`, which contains the definition of the spring mass damper system; we make Julia aware of the function by `including` the file that contains it; the `joinpath()` function inserts the appropriate separator, i.e., a forward slash or backslash, depending on the platform (Windows/Mac); you can `include` input files for systems you write yourself in the same way
 

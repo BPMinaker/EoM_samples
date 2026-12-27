@@ -1,7 +1,5 @@
-using EoM
-using EoM_X3D
-using Plots
-plotlyjs()
+using EoM, EoM_X3D
+using PlotlyLight
 
 include(joinpath("models", "input_ex_cross_axis_double_pendulum.jl"))
 

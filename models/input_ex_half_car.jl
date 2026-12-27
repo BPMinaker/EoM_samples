@@ -181,6 +181,27 @@ function input_ex_half_car(;a = 1.189, b = 2.885 - 1.189, kf = 35000, kr = 38000
     add_item!(item, the_system)
 
 
+    # suspension travel
+    item = sensor("z_r-z_ur")
+    item.body[1] = "chassis"
+    item.body[2] = "rear unsprung"
+    item.location[1] = [-b, 0, 0.25]
+    item.location[2] = [-b, 0, 0.1]
+    item.units = "m"
+    item.desc = "rear suspension travel"
+    add_item!(item, the_system)
+
+    # add measure between ground and unsprung mass
+    item = sensor("z_ur-u_r")
+    item.body[1] = "rear unsprung"
+    item.body[2] = "ground"
+    item.actuator = "u_r"
+    item.location[1] = [-b, 0, 0.1]
+    item.location[2] = [-b, 0, 0]
+    item.units = "m"
+    item.desc = "rear tire compression"
+    add_item!(item, the_system)
+
     the_system
 
 end

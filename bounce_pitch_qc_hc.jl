@@ -1,6 +1,5 @@
 using EoM
-using Plots
-plotlyjs()
+using PlotlyLight
 
 format = :screen
 #format = :html
@@ -96,9 +95,29 @@ include(joinpath("models", "input_ex_half_car.jl"))
     # temp_i is a vector of vectors, we want a matrix
     mag_h = hcat(temp_i...)'
 
-    display(plot(w, [mag[:,1] mag_f mag_h[:,1]] ; xscale = :log10, xticks, ylims=(-40,Inf), xlabel="Freq [Hz]", ylabel="Gain [dB]",labels=["BP z_f/z_g" "QC z_f/z_g" "HC z_f/z_g"], widen=true))
+    p = plot()
+    p(x=w, y=mag[:,1], name="BP z_f/z_g")
+    p(x=w, y=mag_f, name="QC z_f/z_g")
+    p(x=w, y=mag_h[:,1], name="HC z_f/z_g")
 
-    display(plot(w, [mag[:,2] mag_r mag_h[:,2]] ; xscale = :log10, xticks, ylims=(-40,Inf), xlabel="Freq [Hz]", ylabel="Gain [dB]",labels=["BP z_r/z_g" "QC z_r/z_g"  "HC z_r/z_g"], widen=true))
+    p.layout.xaxis.title.text = "Freq [Hz]"
+    p.layout.yaxis.title.text = "Gain [dB]"
+    p.layout.xaxis.type = "log"
+    p.layout.yaxis.range = [-40,Inf]
+
+    display(p)
+
+    p = plot()
+    p(x=w, y=mag[:,2], name="BP z_r/z_g")
+    p(x=w, y=mag_r, name="QC z_r/z_g")
+    p(x=w, y=mag_h[:,2], name="HC z_r/z_g")
+
+    p.layout.xaxis.title.text = "Freq [Hz]"
+    p.layout.yaxis.title.text = "Gain [dB]"
+    p.layout.xaxis.type = "log"
+    p.layout.yaxis.range = [-40,Inf]
+
+    display(p)
 
 end
 

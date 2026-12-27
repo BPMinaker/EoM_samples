@@ -1,6 +1,5 @@
 using EoM
-using Plots
-plotlyjs()
+using PlotlyLight
 
 include(joinpath("models", "input_ex_1_dof_pendulum.jl"))
 

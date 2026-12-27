@@ -1,6 +1,5 @@
 using EoM, EoM_X3D
-using Plots
-plotlyjs()
+using PlotlyLight
 
 include(joinpath("models", "input_ex_hanging_chain.jl"))
 

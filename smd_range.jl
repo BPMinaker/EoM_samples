@@ -1,9 +1,8 @@
 using EoM
-using Plots
-plotlyjs()
+using PlotlyLight
 
 format = :screen
-# format = :html
+#format = :html
 
 include(joinpath("models", "input_ex_smd.jl"))
 # this file repeats the spring mass damper example, but shows how we can analyze a series of systems, using Julia's dot notation
@@ -30,19 +29,31 @@ function main()
     result = analyze.(output; impulse=[1,0,0,0], ss=:skip)
 
     # now, just for fun, let's plot ms^2 + cs + k over a range of s, to confirm how the roots align with our eigenvalues
-    xlabel = "s [rad/s]"
-    ylabel = "p(s) [N/m]"
-    p1 = plot(; xlabel, ylabel)
+    p1 = plot()
+    p1.layout.xaxis.title.text = "s [rad/s]"
+    p1.layout.yaxis.title.text =  "p(s) [N/m]"
 
     s = -20:25/200:5
     c = 0
-    p(x) = m * x^2 + c * x + k
+    p(x) = (m * x^2 + c * x + k)
 
     for i in vpts[1:15:end]
-        label = "c = $(my_round(i))"
         c = i
-        plot!(p1, s, p.(s); label)
+        p1(x=s, y=p.(s), name="c = $(my_round(i))")
     end
+ 
+    # now we can overlay the eigenvalues on the plots, and they should land on the zero crossings (real root - overdamped), or the minimum if there is no zero crossing (complex root)
+    # get the eigenvalues
+    evals = getproperty.(result[1:15:end], :e_val)
+    # stack the vector of vectors into one long vector
+    val1 = vcat(evals...)
+    # loop of every entry and find the index of every entry that has a unique square (to eliminate complex conjugates)
+    idx = unique(i -> (val1[i])^2, eachindex(val1))
+    # keep those entries
+    val1=val1[idx]
+    # plot the real part vs the square of the imaginary part
+    p1(x=real.(val1), y=imag.(val1).^2, name="e-vals", mode = "markers", marker=(size=8, symbol="circle", line=(color="black", width=1)))
+
     plots = [p1]
 
     # the `summarize()` function has been written using another feature of Julia, called `multiple dispatch`, which allows the same function to do different things, depending on the type of arguments, `summarize()` recognizes if `result` is a vector, and if so, it drops the tables, and gives a series of plots instead

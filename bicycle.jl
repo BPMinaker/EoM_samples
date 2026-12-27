@@ -1,6 +1,5 @@
 using EoM #, EoM_X3D
-using Plots
-plotlyjs()
+using PlotlyLight
 
 format = :screen
 # format = :html

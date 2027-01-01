@@ -1,6 +1,5 @@
 using EoM, EoM_X3D
-using Plots
-plotlyjs()
+using PlotlyLight
 
 format = :screen
 # format = :html
@@ -51,6 +50,7 @@ function main()
     yoft = ltisim(result, u_vec, (t1, t2))
     # notation conflict, y is system output vector, but also lateral displacement
     # so call the output vector yoft, for y of t, to avoid confusion
+    draw_road!(system, zero, zero, u*(t2-t1))
     animate_history(system, yoft)
 
     # generate plots of the time history
@@ -58,16 +58,17 @@ function main()
 
     # plot path, noting that it is not even close to uniform scaling, x ~ 300 m, y ~ 2.5 m
     # becasue this plot is not a function of time, we need to use the EoM.plot function
-    xlabel = "x [m]"
-    ylabel = "y [m]"
-    label = ["Path" "Target path"]
     yidx= system.sidx["y"]
 
     x = u * yoft.t
     # keep location (first element), but remove heading and curvature, so we can plot the path
     track_y(x) = track(x)[1]
     path = track_y.(x)
-    p5 = plot(x, [yoft[yidx, :] path]; xlabel, ylabel, label)
+    p5 = plot()
+    p5(x=x, y=yoft[yidx, :], name="Path") 
+    p5(x=x, y=path, name="Target path")
+    p5.layout.xaxis.title.text = "x [m]"
+    p5.layout.yaxis.title.text = "y [m]"
     push!(plots, p5)
 
     # write all the results; steady state plots of outputs (except y and ψ, which don't reach steady state), eignenvalues, bode plots, time history plots

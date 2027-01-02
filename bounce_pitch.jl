@@ -27,29 +27,6 @@ function main()
     impulse = :skip
     result = analyze(output; impulse)
 
-    # specify which input-output combinations to plot in Bode plots
-    nin = length(result.sys_data.anames)
-    nout = length(result.sys_data.snames)
-    bode = zeros(nout,nin)
-
-    for (output, input) in (
-        ("z_G", "u_f"),
-        ("z_G", "u_r"),
-        ("θ(a+b)", "u_f"),
-        ("θ(a+b)", "u_r"),
-        ("z_P", "u_f"),
-        ("z_P", "u_r"),
-        ("z_f-u_f", "u_f"),
-        ("z_r-u_r", "u_r"),
-        ("z_f", "u_f"),
-        ("z_r", "u_r"),
-        )
-        bode[result.sys_data.sidx[output], result.sys_data.aidx[input]] = 1
-    end
-    summarize(result; bode, format)
-
-    animate_modes(system, result)
-
     zofx = random_road(class=5)
 
     # but we need to convert to time index, where x=ut; assuming a forward speed of u=10 m/s gives
@@ -62,33 +39,25 @@ function main()
 
     # plot bounce, pitch, passenger motion, and suspension travel vs time
     println("Plotting results...")
-    plots = [ltiplot(yoft; sidx = i) for i in [["z_G"], ["θ(a+b)"], ["z_P"], ["z_f-u_f", "z_r-u_r"]]]
+    plots = [ltiplot(yoft; sidx = i) for i in [["z_G", "θ(a+b)", "z_P"], ["z_f-u_f", "z_r-u_r"]]]
+    append!(plots, [ltiplot(yoft; sidx = i, uidx=[0]) for i in [["w_dot", "qu", "a_z"]]])
 
-    append!(plots, [ltiplot(yoft; sidx = i) for i in [["w_dot", "qu", "a_z"]]])
+    # specify which input-output combinations to plot in Bode plots
+    bode = Dict("u_f" => ["z_G", "θ(a+b)", "z_P", "z_f", "z_f-u_f"],
+                "u_r" => ["z_G", "θ(a+b)", "z_P", "z_r", "z_r-u_r"])
 
-    summarize(result; plots, format, tex=true)
+    summarize(result; bode, plots, format)
+
+    animate_modes(system, result)
 
     result.sys_data.name *= " with input delay"
     input_delay!(result, (a + b) / u, [1, 2]) # this function modifies the frequency response to include the input delay (multiplies second input by exp(-iϕ))
 
-    # with the front and rear inputs coupled by a time delay of (a+b)/u, we now have only one input, but still the same outputs, so plot only the first column 
-
     # specify which input-output combinations to plot in Bode plots
     # note that u_r is gone
-    nin = length(result.sys_data.anames)
-    nout = length(result.sys_data.snames)
-    bode = zeros(nout,nin)
+    bode = Dict("u_f" => ["z_G", "θ(a+b)", "z_P", "z_f", "z_r"])
 
-      for (output, input) in (
-        ("z_G", "u_f"),
-        ("θ(a+b)", "u_f"),
-        ("z_P", "u_f"),
-        ("z_f", "u_f"),
-        ("z_r", "u_f"),
-        )
-        bode[result.sys_data.sidx[output], result.sys_data.aidx[input]] = 1
-    end
-    summarize(result; bode, ss=:skip, impulse=:skip, format)
+    summarize(result; bode, ss=:skip, impulse=:skip, eigen=:skip, format)
 
 end
 

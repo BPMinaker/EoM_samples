@@ -33,24 +33,9 @@ function main()
     result = analyze.(output; impulse)
 
     # specify which input-output combinations to plot in Bode plots
-    nin = length(result[1].sys_data.anames)
-    nout = length(result[1].sys_data.snames)
-    bode = zeros(nout,nin)
+    bode = Dict("u_f" => ["z_G", "θ(a+b)", "z_P", "z_f", "z_f-u_f"],
+                "u_r" => ["z_G", "θ(a+b)", "z_P", "z_r", "z_r-u_r"])
 
-    for (output, input) in (
-        ("z_G", "u_f"),
-        ("z_G", "u_r"),
-        ("θ(a+b)", "u_f"),
-        ("θ(a+b)", "u_r"),
-        ("z_P", "u_f"),
-        ("z_P", "u_r"),
-        ("z_f-u_f", "u_f"),
-        ("z_r-u_r", "u_r"),
-        ("z_f", "u_f"),
-        ("z_r", "u_r"),
-        )
-        bode[result[1].sys_data.sidx[output], result[1].sys_data.aidx[input]] = 1
-    end
     summarize(vpts, result; vpt_name, bode, impulse, format)
 
     [i.sys_data.name *= " with input delay" for i in result]
@@ -58,20 +43,9 @@ function main()
 
     # specify which input-output combinations to plot in Bode plots
     # note that u_r is gone
-    nin = length(result[1].sys_data.anames)
-    nout = length(result[1].sys_data.snames)
-    bode = zeros(nout,nin)
+    bode = Dict("u_f" => ["z_G", "θ(a+b)", "z_P", "z_f", "z_r"])
 
-    for (output, input) in (
-        ("z_G", "u_f"),
-        ("θ(a+b)", "u_f"),
-        ("z_P", "u_f"),
-        ("z_f", "u_f"),
-        ("z_r", "u_f"),
-        )
-        bode[result[1].sys_data.sidx[output], result[1].sys_data.aidx[input]] = 1
-    end
-    summarize(vpts, result; vpt_name, bode, impulse, format)
+    summarize(vpts, result; vpt_name, bode, impulse, eigen=:skip, format)
 
 #    animate_modes(system, result)
 

@@ -53,22 +53,10 @@ function main()
     system.name *= " $u m per s"
     result = result[n]
 
-    #define the steer angle as a function of time, a sin w dwell input ala FMVSS 126
-    # a 0.7 Hz sinewave with origin at t=2 times zero everywhere except times one from t=2 for 3/4 of a wavelength
-    # plus a constant negative one for 0.5 seconds,starting right after the 3/4 wavelength
-    # plus a 0.7 Hz sinewave with origin at t=2.5 times zero everywhere except times one for the last 1/4 of a wavelength
-    # all times 2
-    steer(t) = 2 * (
-        sin(2π * 0.7 * (t - 2)) * EoM.pulse(t, 2, 2 + 0.75 / 0.7)
-        -
-        EoM.pulse(t, 2 + 0.75 / 0.7, 2.5 + 0.75 / 0.7)
-        +
-        sin(2π * 0.7 * (t - 2.5)) * EoM.pulse(t, 2.5 + 0.75 / 0.7, 2.5 + 1 / 0.7))
-
-    # define input function to be steer
+    # define input function to be steer (provided by EoM)
     # put it in the form to also accept x (i.e., u=f(x,t))) but then ignore x
     # and return a vector even though it is length of one
-    u_vec(_, t) = [steer(t)]
+    u_vec(_, t) = [2 * steer(t)]
 
     # define time interval
     t1 = 0
@@ -79,12 +67,10 @@ function main()
 
     # generate plots of the time history
     println("Plotting results...")
-    plots = [ltiplot(yoft; sidx = i) for i in [["r"], ["β"], ["α_f", "α_r", "α_u"]]]
-
-    append!(plots, [ltiplot(yoft; sidx = i) for i in [["v_dot", "ru", "a_y"]]])
+    plots = [ltiplot(yoft; sidx = i) for i in [["r"], ["β"], ["α_f", "α_r", "α_u"], ["v_dot", "ru", "a_y"]]]
 
     # plot path, noting that it is not even close to uniform scaling, x ~ 200 m, y ~ 3 m
-    # because this plot is not a function of time, we need to use the plot function
+    # because this plot is not a function of time, we need to use the plot function which is a little more clumsy
     yidx= system.sidx["y"]
     p5 = plot(x=u * yoft.t, y=yoft[yidx, :])
     p5.layout.xaxis.title.text = "x [m]"

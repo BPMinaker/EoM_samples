@@ -5,8 +5,6 @@ format = :screen
 # format = :html
 
 include(joinpath("models", "input_ex_yaw_plane.jl"))
-include(joinpath("models", "driver.jl"))
-include(joinpath("models", "track.jl"))
 
 function main()
 

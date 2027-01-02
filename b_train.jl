@@ -51,20 +51,10 @@ function main()
     res_sim = result[n]
     sys_sim.name *= " $(vpts[n]) m/s"
 
-    # Define input: Steer input (sine pulse)
-    # steer(t) = EoM.pulse(t, 1, 3) * 2 * sin(π * (t - 1))
-
     # Simple lane change-like steer input
-    function steer_input(t)
-        if 1.0 <= t <= 3.0
-            return 2.0 * sin(π * (t - 1.0))
-        else
-            return 0.0
-        end
-    end
-
-    # Input vector function
-    u_vec(_, t) = [steer_input(t)]
+    str(t) = EoM.pulse(t, 1, 3) * 2 * sin(π * (t - 1))
+    # Input vector function, accept x but ignore it
+    u_vec(_, t) = [str(t)]
 
     # Define time interval
     t1 = 0

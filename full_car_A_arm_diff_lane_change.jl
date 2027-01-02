@@ -54,10 +54,7 @@ function main()
 
     # find the input indices for tire lateral loads and bumps
     Yidx = [system.aidx[i] for i in ["LF Tire Y", "LR Tire Y", "RF Tire Y", "RR Tire Y"]]
-    uuidx = [system.aidx[i] for i in ["LF Tire z", "LR Tire z", "RF Tire z", "RR Tire z"]]
     δidx = system.aidx["δ_f"]
-
-    yyidx = system.sidx["y"]
 
     # compute applied tire force
     function u_vec1(x, t, mode, gain=1.0)
@@ -109,7 +106,7 @@ function main()
     gain = interp(0.3)
     println("Steer gain for 0.3 m/s^2 lateral acceleration: ", round(gain, digits=3))
 
-    mult = 4.0
+    mult = 1.0
     ptr2(x, t) = u_vec1(x, t, :dlc, mult * gain)
 
     println("Solving time history for double lane change...")
@@ -139,8 +136,11 @@ function main()
 
         println("Conditions: ", cond1, ", ", cond2, ", ", cond3)
 
-        if cond1 && cond2 && cond3
+        if cond2 && cond3
             mult += 0.25
+            if !cond1
+                println("Not enough lateral displacement to pass, continuing to increase steer gain...")
+            end
         else
             pass = false
             mult -= 0.25
@@ -149,13 +149,14 @@ function main()
     end
 
     yoft_yaw = ltisim(result, ptr2, (t1, t2))
+    # note that the animations here are a bit broken because the large motions assumption is broken around 3D rotations 
     draw_road!(system, zero, zero, u*(t2-t1))
     animate_history(system, yoft_yaw)
 
     ### generate plots of the results
 
     aidx = ["δ_f"]
-    plots = [ltiplot(yoft_yaw; aidx, sidx = i) for i in [["r"],["ϕ", "θ", "β", "α_u", "ψ"]]]
+    plots = [ltiplot(yoft_yaw; aidx, sidx = i) for i in [["r"],["y"],["ϕ", "θ", "β", "α_u", "ψ"]]]
 
     sidx = ["z"]
     uidx = [0]

@@ -108,7 +108,7 @@ function main()
     gain = interp(0.3)
     println("Steer gain for 0.3 m/s^2 lateral acceleration: ", round(gain, digits=3))
 
-    mult = 4.0
+    mult = 1.0
     ptr2(x, t) = u_vec1(x, t, :dlc, mult * gain)
 
     println("Solving time history for double lane change...")
@@ -138,8 +138,11 @@ function main()
 
         println("Conditions: ", cond1, ", ", cond2, ", ", cond3)
 
-        if cond1 && cond2 && cond3
+        if cond2 && cond3
             mult += 0.25
+            if !cond1
+                println("Not enough lateral displacement to pass, continuing to increase steer gain...")
+            end
         else
             pass = false
             mult -= 0.25
@@ -362,9 +365,6 @@ function main()
 end
 
 println("Starting...")
-
-# define a steer function
-steer(t) = sin(2π * 0.7 * (t - 2)) * EoM.pulse(t, 2, 2 + 0.75 / 0.7) - EoM.pulse(t, 2 + 0.75 / 0.7, 2.5 + 0.75 / 0.7) + sin(2π * 0.7 * (t - 2.5)) * EoM.pulse(t, 2.5 + 0.75 / 0.7, 2.5 + 1 / 0.7)
 
 # define random road profile functions
 zofxl, zofxr = random_road(class=5, dz=0.2, L=100)
